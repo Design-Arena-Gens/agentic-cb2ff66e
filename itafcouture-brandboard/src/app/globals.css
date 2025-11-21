@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f6;
+  --foreground: #111111;
+  --accent-gold: #d7c6a3;
+  --accent-silver: #d9dde2;
+  --accent-charcoal: #1d1d1f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope, "Helvetica Neue", Arial, sans-serif);
+  --font-serif: var(--font-playfair, "Didot", "Bodoni 72", serif);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* subtle texture backdrop */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(242, 242, 242, 0.16) 45%,
+      rgba(223, 224, 226, 0.32) 100%
+    ),
+    radial-gradient(ellipse at top, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(210, 210, 210, 0.35), transparent 65%);
+  z-index: 0;
+}
